@@ -56,8 +56,9 @@
   .row { display:flex; align-items:center; gap:14px; padding:14px 16px; }
   .row .name { flex:1; font-weight:650; font-size:1.02rem; cursor:pointer; }
   .check { position:relative; width:28px; height:28px; flex:none; }
-  .check input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; z-index:2; }
-  .check .box { pointer-events:none; position:absolute; inset:0; border:2px solid #a7b0bb; border-radius:8px; background:#fff; display:grid; place-items:center; transition:all .15s; }
+  .check { cursor:pointer; display:block; }
+  .check input { position:absolute; width:1px; height:1px; margin:0; opacity:0; }
+  .check .box { position:absolute; inset:0; border:2px solid #a7b0bb; border-radius:8px; background:#fff; display:grid; place-items:center; transition:all .15s; }
   .check .box svg { width:18px; height:18px; stroke:#fff; stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round; transform:scale(0); transition:transform .15s; }
   .check input:checked + .box { background:var(--teal); border-color:var(--teal); }
   .check input:checked + .box svg { transform:scale(1); }
@@ -142,6 +143,9 @@
 const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxKRphM6ZpsXkf7K07OU4fmoC49IJRLzTAIJUvE9TeRNl1Tlpu_4OKiw_CIB7F6uw_w/exec";
 
 const ELGS = [
+  { id: "warriors", name: "Warriors at Amazon", info: `Warriors at Amazon include current and former active military personnel, their families, and the Amazon employees who support them. Our Mission is to provide our members a professional network, a means in which to organize community outreach programs, to aid veterans during their transition into the Amazon workforce and to be a resource for Veteran and military spouse recruiting. Warriors at Amazon is open to all.` },
+  { id: "sustainability", name: "Sustainability at Amazon", info: `The Sustainability at Amazon Employee-Led Group exists to educate, advocate, and activate Amazonians worldwide in the pursuit of environmental sustainability. We complement Amazon's corporate sustainability efforts by empowering employees to drive change from within. We work alongside Amazon's Worldwide Sustainability team to bridge The Climate Pledge (net-zero carbon by 2040) with grassroots employee leadership and innovation. Sustainability at Amazon is open to all.` },
+  { id: "mhw", name: "Mental Health & Well-Being at Amazon", info: `Mental Health and Well-Being (MHW) mission is to promote well-being and to create a community where we can come together to reduce the stigma of mental health, raise awareness, create a culture of acceptance, and support one another. The group helps find people resources and hosts events featuring Amazonians along with mental health professionals. MHW is open to all.` },
   { id: "pwd", name: "People with Disabilities at Amazon", info: `Amazon People with Disabilities (AmazonPWD) is committed to building a community that supports employees and customers who have apparent and non-apparent disabilities. AmazonPWD is open to all. You don't have to have a disability to be part of AmazonPWD, just a passion for improving the customer experience.` },
   { id: "awe", name: "Amazon Women in Engineering", info: `The Amazon Women in Engineering (AWE) mission is to build community and support for technical women. AWE is open to all. We intentionally keep the definition of "in technology" broad as technical roles at Amazon will always continue to evolve.` },
   { id: "arabs", name: "Arabs at Amazon", info: `Arabs at Amazon is a community that advocates for Arab employees and customers. We aim to support Arab voices, talent, and harnessing the innovative potential of our members. Arabs at Amazon is a group of those who identify as Arab, allies, new friends, and open to all who want to learn more about the Arabic culture.` },
@@ -156,12 +160,9 @@ const ELGS = [
   { id: "indigenous", name: "Indigenous at Amazon", info: `Indigenous at Amazon celebrates those cultures that originated in a particular place; also known as native. We foster a community of Indigenous employees and allies through networking and shared experiences. We aim to innovate and solve the problems with culturally aware technologies, services, and programs. Indigenous at Amazon is open to all.` },
   { id: "jewish", name: "Jewish at Amazon", info: `The Jewish at Amazon offers a safe space for Jewish employees, non-Jewish allies and for anyone who wishes to learn more about what it means to be Jewish, one of the world's oldest peoples at the crossroads of culture, ethnicity, and spirituality. Jewish at Amazon is open to all.` },
   { id: "latinos", name: "Latinos at Amazon", info: `Latinos at Amazon is focused on building a community for Hispanic and Latino employees, centered on community outreach, and improving the Amazon experience for our customers. The group mentors, advises, and hosts social and cultural events. Latinos at Amazon is open to all.` },
-  { id: "mhw", name: "Mental Health & Well-Being at Amazon", info: `Mental Health and Well-Being (MHW) mission is to promote well-being and to create a community where we can come together to reduce the stigma of mental health, raise awareness, create a culture of acceptance, and support one another. The group helps find people resources and hosts events featuring Amazonians along with mental health professionals. MHW is open to all.` },
   { id: "muslims", name: "Muslims at Amazon", info: `Muslims@Amazon is a community for Muslim employees and for anyone who wishes to learn more about what it means to be Muslim. Amazon has a vast Muslim community, spanning ethnicity, culture, and traditions. This group provides a space to come together and build connections across our many backgrounds and shared experiences. Muslims@Amazon is open to all.` },
-  { id: "sustainability", name: "Sustainability at Amazon", info: `The Sustainability at Amazon Employee-Led Group exists to educate, advocate, and activate Amazonians worldwide in the pursuit of environmental sustainability. We complement Amazon's corporate sustainability efforts by empowering employees to drive change from within. We work alongside Amazon's Worldwide Sustainability team to bridge The Climate Pledge (net-zero carbon by 2040) with grassroots employee leadership and innovation. Sustainability at Amazon is open to all.` },
   { id: "taa", name: "Together at Amazon Ambassadors", info: `The Together Ambassador Program (TAA) is a mechanism, designed to build community, empower and enable Amazonians from various backgrounds and lived experiences to be allies and advocates within their organization. It is focused on initiatives and behaviors that foster community. TAA is open to all.` },
   { id: "trans", name: "TRANS at Amazon", info: `Trans@ is open to anyone interested in Gender Inclusive issues, events, meetings and information. We invite all Amazonians to join us in a community focused on love, community, support, and resilience. Trans@ is open to all.` },
-  { id: "warriors", name: "Warriors at Amazon", info: `Warriors at Amazon include current and former active military personnel, their families, and the Amazon employees who support them. Our Mission is to provide our members a professional network, a means in which to organize community outreach programs, to aid veterans during their transition into the Amazon workforce and to be a resource for Veteran and military spouse recruiting. Warriors at Amazon is open to all.` },
   { id: "women", name: "Women at Amazon", info: `Women at Amazon (W@A) is a community for employees in all businesses interested in creating community and support for women. The mission is to make Amazon the premier global destination for women. Women at Amazon is open to all.` }
 ];
 /* ---------------------------- */
@@ -178,10 +179,10 @@ function renderList(){
   $("elgList").innerHTML = ELGS.map(g => `
     <li class="elg" data-id="${esc(g.id)}">
       <div class="row">
-        <span class="check">
+        <label class="check">
           <input type="checkbox" id="cb-${esc(g.id)}" value="${esc(g.id)}" aria-label="${esc(g.name)}">
           <span class="box">${TICK}</span>
-        </span>
+        </label>
         <label class="name" for="cb-${esc(g.id)}">${esc(g.name)}</label>
         <button class="toggle" type="button" aria-expanded="false" aria-controls="info-${esc(g.id)}"><span>More info</span>${CHEV}</button>
       </div>
