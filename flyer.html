@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ELG Flyer</title>
+<style>
+  @page { size: letter; margin: 0; }
+  body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:#ddd; }
+  .tools { padding:10px 16px; background:#fff; }
+  .tools input { width:420px; padding:6px; }
+  .page { width:8.5in; height:11in; margin:16px auto; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0.8in; box-sizing:border-box; border-top:0.5in solid #232f3e; border-bottom:0.5in solid #ff9900; }
+  h1 { font-size:54px; margin:0 0 12px; color:#232f3e; }
+  p { font-size:24px; margin:0 0 36px; color:#333; }
+  #qr { padding:16px; border:4px solid #232f3e; border-radius:16px; }
+  .scan { font-size:28px; font-weight:700; margin-top:28px; }
+  .small { font-size:16px; color:#666; margin-top:10px; word-break:break-all; }
+  @media print { body{background:#fff} .tools{display:none} .page{margin:0} }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="tools">
+  Page URL: <input id="url" value="https://mhwiad.github.io/ELG-Signups/">
+  <button onclick="make()">Update QR</button> · then Print → Save as PDF
+</div>
+<div class="page">
+  <h1>Join an Employee-Led Group</h1>
+  <p>Find the groups that fit you and sign up in under a minute.</p>
+  <div id="qr"></div>
+  <div class="scan">Scan to explore</div>
+  <div class="small" id="shown"></div>
+</div>
+<script>
+function make(){
+  const u = document.getElementById("url").value.trim();
+  const el = document.getElementById("qr"); el.innerHTML = "";
+  new QRCode(el, { text:u, width:360, height:360, correctLevel:QRCode.CorrectLevel.H });
+  document.getElementById("shown").textContent = u;
+}
+make();
+</script>
+</body>
+</html>
